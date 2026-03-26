@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartCalc</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">⌗</span>
+        <span class="logo-text">SmartCalc</span>
+      </div>
+      <div class="tab-switcher">
+        <button class="tab-btn active" data-tab="calculator">Calculator</button>
+        <button class="tab-btn" data-tab="unit">Unit Convert</button>
+        <button class="tab-btn" data-tab="currency">Currency</button>
+      </div>
+    </header>
+
+    <!-- CALCULATOR TAB -->
+    <section class="tab-panel active" id="tab-calculator">
+      <div class="calc-display-wrap">
+        <div class="calc-expression" id="expression">0</div>
+        <div class="calc-result" id="result"></div>
+      </div>
+      <div class="calc-history" id="history">
+        <p class="history-title">History</p>
+        <ul id="history-list"></ul>
+      </div>
+      <div class="calc-grid">
+        <button class="btn span2 btn-clear" data-action="clear">AC</button>
+        <button class="btn btn-op" data-action="del">⌫</button>
+        <button class="btn btn-op" data-value="/">÷</button>
+
+        <button class="btn btn-num" data-value="7">7</button>
+        <button class="btn btn-num" data-value="8">8</button>
+        <button class="btn btn-num" data-value="9">9</button>
+        <button class="btn btn-op" data-value="*">×</button>
+
+        <button class="btn btn-num" data-value="4">4</button>
+        <button class="btn btn-num" data-value="5">5</button>
+        <button class="btn btn-num" data-value="6">6</button>
+        <button class="btn btn-op" data-value="-">−</button>
+
+        <button class="btn btn-num" data-value="1">1</button>
+        <button class="btn btn-num" data-value="2">2</button>
+        <button class="btn btn-num" data-value="3">3</button>
+        <button class="btn btn-op" data-value="+">+</button>
+
+        <button class="btn btn-num" data-value="%">%</button>
+        <button class="btn btn-num" data-value="0">0</button>
+        <button class="btn btn-num" data-value=".">.</button>
+        <button class="btn btn-equals" data-action="equals">=</button>
+      </div>
+    </section>
+
+    <!-- UNIT CONVERTER TAB -->
+    <section class="tab-panel" id="tab-unit">
+      <div class="converter-wrap">
+        <h2 class="converter-title">Unit Converter</h2>
+        <div class="category-pills" id="unit-categories">
+          <button class="pill active" data-cat="length">Length</button>
+          <button class="pill" data-cat="weight">Weight</button>
+          <button class="pill" data-cat="temp">Temp</button>
+          <button class="pill" data-cat="speed">Speed</button>
+          <button class="pill" data-cat="area">Area</button>
+          <button class="pill" data-cat="volume">Volume</button>
+        </div>
+        <div class="converter-inputs">
+          <div class="conv-field">
+            <input type="number" id="unit-from-val" placeholder="0" />
+            <select id="unit-from-sel"></select>
+          </div>
+          <button class="swap-btn" id="unit-swap">⇄</button>
+          <div class="conv-field">
+            <input type="number" id="unit-to-val" placeholder="0" readonly />
+            <select id="unit-to-sel"></select>
+          </div>
+        </div>
+        <div class="formula-hint" id="unit-formula"></div>
+      </div>
+    </section>
+
+    <!-- CURRENCY TAB -->
+    <section class="tab-panel" id="tab-currency">
+      <div class="converter-wrap">
+        <h2 class="converter-title">Currency Calculator</h2>
+        <div class="rate-status" id="rate-status">Fetching live rates…</div>
+        <div class="converter-inputs">
+          <div class="conv-field">
+            <input type="number" id="cur-from-val" placeholder="0" />
+            <select id="cur-from-sel"></select>
+          </div>
+          <button class="swap-btn" id="cur-swap">⇄</button>
+          <div class="conv-field">
+            <input type="number" id="cur-to-val" placeholder="0" readonly />
+            <select id="cur-to-sel"></select>
+          </div>
+        </div>
+        <div class="rate-info" id="rate-info"></div>
+        <div class="currency-grid" id="currency-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
